@@ -20,7 +20,7 @@ The intended physical setup is:
 - Arduino Uno
 - HM-10 Bluetooth Low Energy (BLE) module
 
-The included Arduino sketch is in `arduino/piano.ino` in the proposed project layout? 
+The Arduino sketch is stored in `arduino/piano.ino`. 
 
 ## Implementation status
 
@@ -58,11 +58,10 @@ The repository's current Flutter dependency manifest lists Flutter, `cupertino_i
    flutter run
    ```
 
-> **Repository note:** The submitted repository currently contains Flutter platform and source files that need their standard directory layout restored before a clean local Flutter build can be assumed. The README does not claim that a fresh clone is currently build-ready.
+ > **Build note:** The source files have been reorganized into the standard Flutter-style directories. A clean build has not yet been run after this repository reorganization, so platform-specific configuration may still need verification.
 
 ## Possible next steps
 
-- Restore and verify the standard Flutter project directory layout.
 - Implement and test BLE discovery and communication with the HM-10.
 - Define a command protocol between the app and Arduino.
 - Add code validation and physical-board upload support.
