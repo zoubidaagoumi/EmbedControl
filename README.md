@@ -1,100 +1,75 @@
 # EmbedControl
 
-**EmbedControl** is a Flutter-based mobile application concept designed to help beginners explore Arduino programming through a simple, interactive interface.
+A Flutter/Dart learning application concept for exploring Arduino projects through a mobile interface.
 
-The project brings together a mobile app interface, introductory Arduino code examples, and a virtual Arduino workspace. It was developed as a learning project to explore the relationship between mobile software and microcontroller-based systems.
+## Overview
 
-## Project objectives
+EmbedControl brings together an Arduino-oriented mobile interface, example sketches, and a virtual workspace. The project explores how a mobile application can present microcontroller learning activities and a possible hardware-control workflow.
 
-- Provide a beginner-friendly interface for exploring Arduino projects.
-- Introduce basic microcontroller programming concepts.
-- Present example commands and code in an accessible way.
-- Explore how a mobile application could be used as an interface for hardware projects.
+## Current features
 
-## Current application structure
-
-The current source code includes the following main screens:
-
-- **Home:** Main entry point to the application.
-- **Connect:** Connection interface and connection-state demonstration.
-- **Lab:** Code editor-style interface, Arduino code examples, and a virtual workspace.
-- **Settings:** Application settings and appearance options, including light and dark themes.
-
-> **Implementation note:** The current Connect screen demonstrates the connection flow using a simulated delay. Actual Bluetooth Low Energy (BLE) scanning, pairing, and data transmission are not implemented in the submitted source version. Likewise, the Lab interface presents code examples and a virtual workspace; its Run action does not compile and execute a sketch on a physical Arduino board.
-
-## Technologies
-
-- **Flutter**
-- **Dart**
-- **Android project configuration**
-- **Arduino programming concepts**
-- **HM-10 Bluetooth Low Energy module** — considered in the project design; physical BLE communication is not implemented in the current source version.
+- **Home:** Entry screen and navigation to the main sections.
+- **Connect:** Device connection interface and connection-state demonstration.
+- **Lab:** Example Arduino projects, editable code area, and virtual components workspace.
+- **Settings:** Theme selection and virtual-mode options.
 
 ## Hardware concept
 
-The intended hardware setup for a future physical connection is:
+The intended physical setup is:
 
 - Arduino Uno
-- HM-10 BLE module
+- HM-10 Bluetooth Low Energy (BLE) module
 
-The application was designed around the idea of sending commands from a mobile interface to a microcontroller. The hardware communication should be treated as a planned extension unless separately implemented and tested.
+The included Arduino sketch is in `arduino/piano.ino` in the proposed project layout? 
 
-## Run the project locally
+## Implementation status
+
+Please distinguish the current interface from planned hardware functionality:
+
+- The current Connect screen changes the displayed connection state in the app; it does not perform BLE scanning, pairing, or data transmission.
+- The Lab interface displays example code and a virtual workspace.
+- The Run action does not compile or upload a sketch to a physical Arduino.
+- The virtual workspace is an interface feature, not a hardware simulator.
+
+The repository's current Flutter dependency manifest lists Flutter, `cupertino_icons`, and `usb_serial`. The presence of an HM-10 hardware concept in the project does not mean BLE communication is implemented.
+
+## Technologies and tools
+
+- Flutter
+- Dart
+- Arduino sketch (`.ino`)
+- Arduino Uno and HM-10 as the intended hardware setup
+
+## Run locally
 
 1. Install the [Flutter SDK](https://docs.flutter.dev/get-started/install).
-2. Install and configure an IDE such as [Visual Studio Code](https://code.visualstudio.com/) or [Android Studio](https://developer.android.com/studio).
-3. Clone this repository:
+2. Install [Android Studio](https://developer.android.com/studio) or [Visual Studio Code](https://code.visualstudio.com/).
+3. Clone the repository:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/EmbedControl.git
-   ```
-
-4. Open the project directory:
-
-   ```bash
+   git clone https://github.com/zoubidaagoumi/EmbedControl.git
    cd EmbedControl
    ```
 
-5. Install the project dependencies:
+4. Install dependencies and run:
 
    ```bash
    flutter pub get
-   ```
-
-6. Run the application on a configured emulator or connected device:
-
-   ```bash
    flutter run
    ```
 
-## Project status and limitations
+> **Repository note:** The submitted repository currently contains Flutter platform and source files that need their standard directory layout restored before a clean local Flutter build can be assumed. The README does not claim that a fresh clone is currently build-ready.
 
-This repository represents the current development version of EmbedControl. The user interface and learning-oriented examples are included, but some planned hardware-control functionality remains incomplete.
+## Possible next steps
 
-In particular:
-
-- Real BLE device discovery and communication are not implemented in this version.
-- Arduino sketches are not compiled or uploaded from the application.
-- The Lab Run action does not execute code on a physical board.
-- The virtual workspace is an interface feature, not a hardware simulator.
-
-These limitations are documented to distinguish implemented features from the project's intended direction.
-
-## Possible future improvements
-
-- Implement and test BLE scanning and communication with an HM-10 module.
-- Add a reliable command protocol between the application and Arduino.
-- Support sending commands to a connected Arduino Uno.
-- Add code validation and execution feedback.
-- Expand the beginner tutorials and project examples.
-- Add automated tests for core application behaviour.
+- Restore and verify the standard Flutter project directory layout.
+- Implement and test BLE discovery and communication with the HM-10.
+- Define a command protocol between the app and Arduino.
+- Add code validation and physical-board upload support.
+- Add screenshots and automated tests.
 
 ## Author
 
-**[Your Name]**
+**Zoubida Agoumi**
 
-Computer Science student interested in embedded systems, microcontrollers, and the interaction between software and hardware.
-
----
-
-This project was developed for educational purposes.
+Educational project exploring mobile software, Arduino, and embedded-system concepts.
